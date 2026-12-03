@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="round" data-ground="sand" data-buttons="arrow" data-motion>
+<html lang="en" data-type="software" data-radius="round" data-ground="blush" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -50,6 +50,8 @@
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <!-- page CSS: only what sits inside a visual -->
 <style>
+  /* the lit ground in the app's rose instead of the kit's sand */
+  html[data-ground="blush"] { --ground-bg: #efd8d8; --ground-surface: #f7e9e8; --ground-ink: #3b2a2d; --ground-muted: #6e5558; --ground-accent: #d98b86; }
   .nav__logo img { width: 32px; height: 32px; border-radius: 50%; }
 
   /* body text in the ink (the palette's muted teal is for labels) */
@@ -139,7 +141,7 @@
 <!-- type: software (an iPhone app: AI skin analysis)
      deal: hero centred, nav nav-mega, close close-type, footer footer-columns, rhythm space, buttons arrow,
            mark initial (replaced by the client's logo), palette teal-on-paper, type geist, radius round,
-           ground sand, effect grain-gradient (hero window ground)
+           ground blush (the app's rose, set in page CSS), effect grain-gradient (hero window ground)
      moments: word-highlight in #statement (the one statement the page stands on: what the app can and cannot tell) -->
 <header class="nav">
   <div class="wrap nav__bar">
@@ -196,7 +198,7 @@
       </div>
       <div class="hero__window" data-fx="grain-gradient" data-fx-seed="7" role="img" aria-label="A FaceGlow result: an overall score of 83 out of 100 with scores for under-eye bags, dark circles, redness and pores">
         <div class="ly-piece fg-win" aria-hidden="true">
-          <div class="fg-win__bar"><b>Your scan</b><span class="fg-win__date">27 October 2025</span><span class="sp"></span><span>Normal skin</span></div>
+          <div class="fg-win__bar"><b>Your scan</b><span class="fg-win__date">18 November 2026</span><span class="sp"></span><span>Normal skin</span></div>
           <div class="fg-win__body">
             <div class="fg-score">
               <div class="fg-ring"><span><strong>83</strong><small>/100</small></span></div>
