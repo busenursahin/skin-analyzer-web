@@ -54,6 +54,16 @@
   html[data-ground="blush"] { --ground-bg: #efd8d8; --ground-surface: #f7e9e8; --ground-ink: #3b2a2d; --ground-muted: #6e5558; --ground-accent: #d98b86; }
   .nav__logo img { width: 32px; height: 32px; border-radius: 50%; }
 
+  /* the hero download button is the page's main action (ad traffic lands here on iPhone) */
+  .hero .btn--get { height: 60px; padding-inline: var(--s-6); font-size: 19px; font-weight: 600; }
+  .hero .btn--get .m-arrow { width: 14px; height: 14px; }
+  @media (max-width: 639px) {
+    .hero .btn-row { flex-direction: column; align-items: stretch; }
+    .hero .btn-row .btn { width: 100%; justify-content: center; }
+    .hero .btn--get { height: 64px; font-size: 20px; }
+    .actionbar .btn { height: 52px; font-size: 18px; font-weight: 600; }
+  }
+
   /* body text in the ink (the palette's muted teal is for labels) */
   .hero--centred .hero__lead, #signals .card p { color: var(--ink); }
 
@@ -192,7 +202,7 @@
         <h1 id="hero-h">AI skin analysis app for iPhone</h1>
         <p class="hero__lead">Take one selfie and FaceGlow scores 10 skin signals from 0 to 100, from dark circles to pores, then saves the scan so you can compare.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="https://apps.apple.com/us/app/faceglow-ai-skin-scanner/id6754194766">Download the app<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--primary btn--get" href="https://apps.apple.com/us/app/faceglow-ai-skin-scanner/id6754194766">Download the app<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="skin-quiz.html">Take the skin quiz</a>
         </div>
       </div>
