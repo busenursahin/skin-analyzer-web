@@ -57,6 +57,30 @@
   /* the hero download button is the page's main action (ad traffic lands here on iPhone) */
   .hero .btn--get { height: 60px; padding-inline: var(--s-6); font-size: 19px; font-weight: 600; }
   .hero .btn--get .m-arrow { width: 14px; height: 14px; }
+  .scan .btn--get { height: 60px; padding-inline: var(--s-6); font-size: 19px; font-weight: 600; margin-top: var(--s-5); }
+  .scan__text { align-self: center; }
+  .scan__phone video { display: block; width: 100%; max-width: 360px; height: auto; margin-inline: auto; border-radius: 44px; background: #111; box-shadow: 0 24px 60px -24px rgb(0 0 0 / .35); }
+
+  /* app card shown on arrival: icon, name and the App Store button */
+  .appcard { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; display: grid; place-items: center; }
+  .appcard:not([open]) { display: none; }
+  .appcard::backdrop { background: rgb(20 30 32 / .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .appcard__box { position: relative; width: min(100% - 32px, 400px); background: var(--bg); color: var(--ink); border-radius: 28px; padding: var(--s-6) var(--s-5) var(--s-5); text-align: center; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .4); animation: appcard-in 320ms var(--ease) both; }
+  .appcard__icon { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto var(--s-4); box-shadow: 0 8px 24px -8px rgb(0 0 0 / .3); }
+  .appcard__name { font: 600 22px/1.2 var(--font-display); margin: 0; }
+  .appcard__sub { margin: var(--s-2) 0 0; color: var(--muted); font-size: 15px; }
+  .appcard__meta { margin: var(--s-1) 0 var(--s-5); color: var(--muted); font-size: 13px; }
+  .appcard .btn--get { width: 100%; height: 60px; font-size: 19px; font-weight: 600; justify-content: center; }
+  .appcard__later { display: inline-block; margin-top: var(--s-4); background: none; border: 0; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; padding: var(--s-2); }
+  .appcard__x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+  @keyframes appcard-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+  @media (max-width: 639px) {
+    .appcard { place-items: end center; }
+    .appcard__box { width: 100%; border-radius: 28px 28px 0 0; padding-bottom: calc(var(--s-5) + env(safe-area-inset-bottom)); }
+    .scan .btn--get { width: 100%; height: 64px; font-size: 20px; justify-content: center; }
+    .scan__phone { margin-top: var(--s-6); }
+  }
+  @media (prefers-reduced-motion: reduce) { .appcard__box { animation: none; } }
   @media (max-width: 639px) {
     .hero .btn-row { flex-direction: column; align-items: stretch; }
     .hero .btn-row .btn { width: 100%; justify-content: center; }
@@ -174,7 +198,7 @@
               <a href="#languages">Languages<span>Results in 19 languages</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#app">
-              <div class="panel"><img class="frame__img" src="img/home-400.webp" srcset="img/home-400.webp 400w, img/home-640.webp 640w" sizes="(max-width: 639px) 80vw, 400px" alt="The FaceGlow home screen with the last skin score, 83 out of 100" style="object-position: top"></div>
+              <div class="panel"><img class="frame__img" src="img/home-400.webp" srcset="img/home-400.webp 400w, img/home-640.webp 640w" sizes="(max-width: 639px) 80vw, 400px" alt="The FaceGlow home screen with the last skin score, 88 out of 100" style="object-position: top"></div>
               <span class="t-card">The score card</span>
               <span class="t-small muted">See all four screens</span>
             </a>
@@ -229,16 +253,31 @@
     </div></div>
   </section>
 
+  <section class="section" id="scan" aria-labelledby="scan-h">
+    <div class="wrap">
+      <div class="grid grid--top scan">
+        <div class="span-5 scan__text">
+          <h2 id="scan-h">Watch a scan, start to finish</h2>
+          <p class="t-lead">Take one selfie and FaceGlow checks your skin one signal at a time, from under-eye bags to pores, then shows your score for each.</p>
+          <a class="btn btn--primary btn--get" href="https://apps.apple.com/us/app/faceglow-ai-skin-scanner/id6754194766">Download the app<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <div class="span-4 start-8 scan__phone">
+          <video src="video/scan.mp4" poster="video/scan-poster.webp" width="540" height="1174" autoplay muted loop playsinline preload="metadata" aria-label="A screen recording of a FaceGlow scan: the home screen, the selfie being checked for each skin signal, then the result with 10 signal scores"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="app" aria-labelledby="app-h">
     <div class="wrap">
       <div class="grid grid--top">
         <h2 class="span-5" id="app-h">The FaceGlow app in 4 screens</h2>
-        <p class="span-6 start-7 t-lead">Frame your face inside the guide, see your latest score on the home screen, find every past scan under History, and keep your daily skincare routine. <a class="link" href="#signals">See what each score covers</a></p>
+        <p class="span-6 start-7 t-lead">Watch the scan check each signal, read your FaceGlow score with all 10 signal scores, follow any signal over time in Charts, and keep your daily skincare routine. <a class="link" href="#signals">See what each score covers</a></p>
       </div>
       <div class="frame frame--lit screens fill">
         <picture>
           <source media="(max-width: 639px)" srcset="img/screens-2.webp">
-          <img src="img/screens-4.webp" width="2376" height="1223" alt="Four FaceGlow screens: the camera with a face guide, the home screen with the last score, the list of past scans and the daily skincare routine" loading="lazy" data-source="client" data-subject="FaceGlow app screens">
+          <img src="img/screens-4.webp" width="2376" height="1226" alt="Four FaceGlow screens: a scan checking redness, the result with a FaceGlow score of 62 and 10 signal scores, a redness chart rising from 38 to 89, and the daily skincare routine" loading="lazy" data-source="client" data-subject="FaceGlow app screens">
         </picture>
       </div>
     </div>
@@ -412,6 +451,34 @@
 <nav class="actionbar" aria-label="Quick actions">
   <a class="btn btn--primary" href="https://apps.apple.com/us/app/faceglow-ai-skin-scanner/id6754194766">Download the app</a>
 </nav>
+
+<dialog class="appcard" id="appcard" aria-labelledby="appcard-name">
+  <div class="appcard__box">
+    <button class="appcard__x" type="button" data-close aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <img class="appcard__icon" src="img/app-icon-192.png" width="96" height="96" alt="">
+    <h2 class="appcard__name" id="appcard-name">FaceGlow - AI Skin Scanner</h2>
+    <p class="appcard__sub">AI skin analysis for iPhone</p>
+    <p class="appcard__meta">Free to download · In-app purchases</p>
+    <a class="btn btn--primary btn--get" href="https://apps.apple.com/us/app/faceglow-ai-skin-scanner/id6754194766">Download on the App Store</a>
+    <button class="appcard__later" type="button" data-close>Continue to the website</button>
+  </div>
+</dialog>
+<script>
+  (function () {
+    var d = document.getElementById('appcard');
+    if (!d || typeof d.showModal !== 'function') return;
+    var seen = false;
+    try { seen = sessionStorage.getItem('appcard') === '1'; } catch (e) {}
+    if (seen) return;
+    setTimeout(function () {
+      try { d.showModal(); } catch (e) { return; }
+      try { sessionStorage.setItem('appcard', '1'); } catch (e) {}
+    }, 500);
+    d.addEventListener('click', function (e) {
+      if (e.target === d || e.target.closest('[data-close]')) d.close();
+    });
+  })();
+</script>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
