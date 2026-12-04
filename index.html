@@ -77,10 +77,8 @@
   .appstore-btn:active { transform: translateY(1px) scale(.985); }
   .appstore-btn svg { width: 30px; height: 30px; flex: none; }
   .appcard__x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
-  @keyframes appcard-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+  @keyframes appcard-in { from { opacity: 0; transform: scale(.9); } }
   @media (max-width: 639px) {
-    .appcard { place-items: end center; }
-    .appcard__box { width: 100%; border-radius: 28px 28px 0 0; padding-bottom: calc(var(--s-5) + env(safe-area-inset-bottom)); }
     .scan .btn--get { width: 100%; height: 64px; font-size: 20px; justify-content: center; }
     .scan__phone { margin-top: var(--s-6); }
   }
