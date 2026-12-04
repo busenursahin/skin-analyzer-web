@@ -70,8 +70,12 @@
   .appcard__name { font: 600 22px/1.2 var(--font-display); margin: 0; }
   .appcard__sub { margin: var(--s-2) 0 0; color: var(--muted); font-size: 15px; }
   .appcard__meta { margin: var(--s-1) 0 var(--s-5); color: var(--muted); font-size: 13px; }
-  .appcard .btn--get { width: 100%; height: 60px; font-size: 19px; font-weight: 600; justify-content: center; }
-  .appcard__later { display: inline-block; margin-top: var(--s-4); background: none; border: 0; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; padding: var(--s-2); }
+  .appcard__box { padding-bottom: var(--s-6); }
+  /* the App Store button in the App Store's own blue, with its "A" glyph */
+  .appstore-btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 62px; border-radius: 16px; color: #fff; text-decoration: none; font: 600 19px/1 -apple-system, system-ui, sans-serif; background: linear-gradient(180deg, #1ec6fb 0%, #0a7cf2 55%, #0a5ce8 100%); box-shadow: 0 10px 24px -10px rgb(10 100 240 / .7); transition: transform 120ms var(--ease), filter 120ms var(--ease); }
+  .appstore-btn:hover { filter: brightness(1.06); }
+  .appstore-btn:active { transform: translateY(1px) scale(.985); }
+  .appstore-btn svg { width: 30px; height: 30px; flex: none; }
   .appcard__x { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
   @keyframes appcard-in { from { opacity: 0; transform: translateY(24px) scale(.97); } }
   @media (max-width: 639px) {
@@ -459,23 +463,17 @@
     <h2 class="appcard__name" id="appcard-name">FaceGlow - AI Skin Scanner</h2>
     <p class="appcard__sub">AI skin analysis for iPhone</p>
     <p class="appcard__meta">Free to download · In-app purchases</p>
-    <a class="btn btn--primary btn--get" href="https://apps.apple.com/us/app/faceglow-ai-skin-scanner/id6754194766">Download on the App Store</a>
-    <button class="appcard__later" type="button" data-close>Continue to the website</button>
+    <a class="appstore-btn" href="https://apps.apple.com/us/app/faceglow-ai-skin-scanner/id6754194766"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/><path d="M11.2 21.2 17 11M18.8 21.2 13 11M8.6 18h12.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>Download on the App Store</a>
   </div>
 </dialog>
 <script>
   (function () {
     var d = document.getElementById('appcard');
     if (!d || typeof d.showModal !== 'function') return;
-    var seen = false;
-    try { seen = sessionStorage.getItem('appcard') === '1'; } catch (e) {}
-    if (seen) return;
-    setTimeout(function () {
-      try { d.showModal(); } catch (e) { return; }
-      try { sessionStorage.setItem('appcard', '1'); } catch (e) {}
-    }, 500);
+    // shown on every visit; only the close button dismisses it
+    setTimeout(function () { try { d.showModal(); } catch (e) {} }, 400);
     d.addEventListener('click', function (e) {
-      if (e.target === d || e.target.closest('[data-close]')) d.close();
+      if (e.target.closest('[data-close]')) d.close();
     });
   })();
 </script>
